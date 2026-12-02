@@ -41,10 +41,10 @@ function fleet_cert_permission_catalog(): array
 {
     return [
       'pages'=>[
-        'page.dashboard'=>'Dashboard','page.fleet'=>'Fleet register','page.operations'=>'Fleet operations','page.operations-approvals'=>'Operation approvals','page.pending-approvals'=>'Pending approvals','page.trips'=>'Trip management','page.maintenance'=>'Maintenance & readiness','page.work-orders'=>'Repair work orders','page.maintenance-log'=>'Maintenance defect log','page.attachments'=>'Full Truck','page.tracking'=>'Tracking & yards','page.reviews'=>'Review queue','page.reports'=>'Sync & reports','page.source-data'=>'Source observations','page.source-operations'=>'Source operations','page.unregistered'=>'Unregistered assets','page.locations'=>'Location report','page.audit'=>'Audit trail','page.ai-assistant'=>'Ask Fleet AI','page.settings'=>'Settings','page.staff'=>'Staff accounts','page.asset-certificates'=>'Asset Certificate','page.certificates'=>'Certificates','page.certificate-approvals'=>'Certificate approvals','page.certificate-settings'=>'Certificate settings'
+        'page.dashboard'=>'Dashboard','page.fleet'=>'Fleet register','page.operations'=>'Fleet operations','page.operations-approvals'=>'Operation approvals','page.pending-approvals'=>'Pending approvals','page.trips'=>'Trip management','page.maintenance'=>'Maintenance & readiness','page.driver-fitness'=>'Driver fitness','page.vehicle-checklists'=>'Vehicle checklist items','page.work-orders'=>'Repair work orders','page.maintenance-log'=>'Maintenance defect log','page.attachments'=>'Full Truck','page.tracking'=>'Tracking & yards','page.reviews'=>'Review queue','page.reports'=>'Sync & reports','page.source-data'=>'Source observations','page.source-operations'=>'Source operations','page.unregistered'=>'Unregistered assets','page.audit'=>'Audit trail','page.ai-assistant'=>'Ask Fleet AI','page.settings'=>'Settings','page.staff'=>'Staff accounts','page.asset-certificates'=>'Asset Certificate','page.certificates'=>'Certificates','page.certificate-approvals'=>'Certificate approvals','page.certificate-settings'=>'Certificate settings'
       ],
       'actions'=>[
-        'source_changes.approve'=>'Approve source-sheet deletions','operations.request'=>'Submit fleet changes','operations.manage'=>'Manage fleet records','operations.approve'=>'Approve fleet changes','readiness.request'=>'Request Full Truck readiness approval','readiness.approve'=>'Approve Full Truck readiness','trips.request'=>'Create trip requests','trips.manage'=>'Dispatch and update trips','trips.approve'=>'Approve trip requests','maintenance.inspect'=>'Record vehicle and driver checks','maintenance.work_orders'=>'Manage repair work orders','maintenance.resolve_defects'=>'Resolve inspection defects','certificates.submit'=>'Submit certificates','certificates.request_changes'=>'Request certificate changes','certificates.approve'=>'Approve certificate requests','certificates.manage'=>'Manage certificate types','certificates.settings'=>'Manage certificate settings','certificates.smart_fix'=>'Use certificate Smart Fix','reports.export'=>'Export report data','tracking.settings'=>'Manage tracking API connection','settings.ai'=>'Manage AI settings','users.manage'=>'Create users and assign roles','roles.manage'=>'Create roles and edit permissions'
+        'source_changes.approve'=>'Approve source-sheet deletions','operations.request'=>'Submit fleet changes','operations.manage'=>'Manage fleet records','operations.approve'=>'Approve fleet changes','readiness.request'=>'Request Full Truck readiness approval','readiness.approve'=>'Approve Full Truck readiness','trips.request'=>'Create trip requests','trips.manage'=>'Dispatch and update trips','trips.approve'=>'Approve trip requests','maintenance.inspect'=>'Record vehicle inspection checks','driver_fitness.inspect'=>'Record driver fitness checks','maintenance.work_orders'=>'Manage repair work orders','maintenance.resolve_defects'=>'Resolve inspection defects','certificates.submit'=>'Submit certificates','certificates.request_changes'=>'Request certificate changes','certificates.approve'=>'Approve certificate requests','certificates.manage'=>'Manage certificate types','certificates.settings'=>'Manage certificate settings','certificates.smart_fix'=>'Use certificate Smart Fix','reports.export'=>'Export report data','tracking.settings'=>'Manage tracking API connection','settings.ai'=>'Manage AI settings','users.manage'=>'Create users and assign roles','roles.manage'=>'Create roles and edit permissions'
       ]
     ];
 }
@@ -66,7 +66,7 @@ function fleet_cert_require_permission(array $user,string $permission): void
 function fleet_cert_nav_items(): array
 {
     return [
-      ['dashboard','Overview','▦','page.dashboard','index.php?page=dashboard'],['fleet','Fleet register','▰','page.fleet','index.php?page=fleet'],['operations','Fleet operations','⚒','page.operations','index.php?page=operations'],['operations-approvals','Operation approvals','✓','page.operations-approvals','index.php?page=operations-approvals'],['pending-approvals','Pending approvals','◷','page.pending-approvals','index.php?page=pending-approvals'],['trips','Trip management','⇄','page.trips','index.php?page=trips'],['maintenance','Maintenance & readiness','⚙','page.maintenance','index.php?page=maintenance'],['work-orders','Repair work orders','🛠','page.work-orders','index.php?page=work-orders'],['maintenance-log','Maintenance defect log','▤','page.maintenance-log','index.php?page=maintenance-log'],['attachments','Full Truck','↔','page.attachments','index.php?page=attachments'],['asset-links','Asset links','⇄','page.attachments','index.php?page=asset-links'],['tracking','Tracking & yards','⌖','page.tracking','index.php?page=tracking'],['reviews','Review queue','☷','page.reviews','index.php?page=reviews'],['reports','Sync & reports','▥','page.reports','index.php?page=reports'],['source-data','Source observations','▤','page.source-data','index.php?page=source-data'],['source-operations','Source operations','▧','page.source-operations','index.php?page=source-operations'],['unregistered','Unregistered assets','◫','page.unregistered','index.php?page=unregistered'],['locations','Location report','⌖','page.locations','index.php?page=locations'],['audit','Audit trail','◷','page.audit','index.php?page=audit'],['ai-assistant','Ask Fleet AI','✦','page.ai-assistant','index.php?page=ai-assistant'],['staff','Staff accounts','♙','page.staff','index.php?page=staff'],['settings','Settings','⚙','page.settings','index.php?page=settings'],['asset-certificates','Asset Certificate','▤','page.asset-certificates','certificates.php?view=asset-certificate'],['certificates','Certificates','▣','page.certificates','certificates.php'],['certificate-approvals','Certificate approvals','✓','page.certificate-approvals','certificates.php?view=approvals'],['certificate-settings','Certificate settings','⚙','page.certificate-settings','certificates.php?view=settings']
+      ['dashboard','Overview','▦','page.dashboard','index.php?page=dashboard'],['fleet','Fleet register','▰','page.fleet','index.php?page=fleet'],['operations','Fleet operations','⚒','page.operations','index.php?page=operations'],['operations-approvals','Operation approvals','✓','page.operations-approvals','index.php?page=operations-approvals'],['pending-approvals','Pending approvals','◷','page.pending-approvals','index.php?page=pending-approvals'],['trips','Trip management','⇄','page.trips','index.php?page=trips'],['maintenance','Maintenance & readiness','⚙','page.maintenance','index.php?page=maintenance'],['driver-fitness','Driver fitness','✓','page.driver-fitness','index.php?page=driver-fitness'],['vehicle-checklists','Vehicle checklist items','☑','page.vehicle-checklists','index.php?page=vehicle-checklists'],['work-orders','Repair work orders','🛠','page.work-orders','index.php?page=work-orders'],['maintenance-log','Maintenance defect log','▤','page.maintenance-log','index.php?page=maintenance-log'],['attachments','Full Truck','↔','page.attachments','index.php?page=attachments'],['asset-links','Asset links','⇄','page.attachments','index.php?page=asset-links'],['tracking','Tracking & yards','⌖','page.tracking','index.php?page=tracking'],['reviews','Review queue','☷','page.reviews','index.php?page=reviews'],['reports','Sync & reports','▥','page.reports','index.php?page=reports'],['source-data','Source observations','▤','page.source-data','index.php?page=source-data'],['source-operations','Source operations','▧','page.source-operations','index.php?page=source-operations'],['source-reports','Detailed source reports','▤','page.source-operations','index.php?page=source-reports'],['unregistered','Unregistered assets','◫','page.unregistered','index.php?page=unregistered'],['audit','Audit trail','◷','page.audit','index.php?page=audit'],['ai-assistant','Ask Fleet AI','✦','page.ai-assistant','index.php?page=ai-assistant'],['staff','Staff accounts','♙','page.staff','index.php?page=staff'],['settings','Settings','⚙','page.settings','index.php?page=settings'],['asset-certificates','Asset Certificate','▤','page.asset-certificates','certificates.php?view=asset-certificate'],['certificates','Certificates','▣','page.certificates','certificates.php'],['certificate-approvals','Certificate approvals','✓','page.certificate-approvals','certificates.php?view=approvals'],['certificate-settings','Certificate settings','⚙','page.certificate-settings','certificates.php?view=settings']
     ];
 }
 
@@ -90,7 +90,6 @@ function fleet_nav_icon_svg(string $key): string
       'source-data'=>'<path d="M4 5h16v14H4z"/><path d="M8 9h8m-8 4h8m-8 3h5"/>',
       'source-operations'=>'<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="7" cy="7" r="1"/><circle cx="7" cy="12" r="1"/><circle cx="7" cy="17" r="1"/>',
       'unregistered'=>'<path d="M4 5h16v14H4z"/><path d="M8 9h8m-8 6h5"/><path d="m16 14 4 4m0-4-4 4"/>',
-      'locations'=>'<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
       'audit'=>'<path d="M5 4h14v17H5z"/><path d="M8 8h8m-8 4h8m-8 4h5"/>',
       'ai-assistant'=>'<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
       'staff'=>'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0m2-10a3 3 0 1 0 0-6m1 10a5 5 0 0 1 3 5"/>',
@@ -106,9 +105,9 @@ function fleet_nav_icon_svg(string $key): string
 function fleet_render_nav(array $user,string $current): void
 {
     $items=fleet_cert_nav_items();$order=array_flip($user['menu_order']??[]);usort($items,static fn($a,$b)=>($order[$a[0]]??999)-($order[$b[0]]??999));
-    $groups=['Overview'=>[],'Fleet operations'=>[],'Safety & dispatch'=>[],'Reports'=>[],'Administration'=>[]];
-    foreach($items as $item){[$key,$label,$icon,$permission,$href]=$item;if(!fleet_cert_user_can($user,$permission))continue;$group=match($key){'dashboard'=>'Overview','fleet','operations','operations-approvals','pending-approvals','attachments','asset-links'=>'Fleet operations','trips','maintenance','work-orders','maintenance-log'=>'Safety & dispatch','tracking','reviews','reports','source-data','source-operations','unregistered','locations'=>'Reports',default=>'Administration'};$groups[$group][]=$item;}
-    $groupKeys=['Overview'=>'dashboard','Fleet operations'=>'fleet','Safety & dispatch'=>'maintenance','Reports'=>'reports','Administration'=>'settings'];
+    $groups=['Dashboard'=>[],'Fleet operations'=>[],'Safety & dispatch'=>[],'Reports'=>[],'Administration'=>[]];
+    foreach($items as $item){[$key,$label,$icon,$permission,$href]=$item;if(!fleet_cert_user_can($user,$permission))continue;$group=match($key){'dashboard'=>'Dashboard','fleet','operations','operations-approvals','pending-approvals','attachments','asset-links'=>'Fleet operations','trips','maintenance','driver-fitness','vehicle-checklists','work-orders','maintenance-log'=>'Safety & dispatch','tracking','reviews','reports','source-data','source-operations','source-reports','unregistered'=>'Reports',default=>'Administration'};$groups[$group][]=$item;}
+    $groupKeys=['Dashboard'=>'dashboard','Fleet operations'=>'fleet','Safety & dispatch'=>'maintenance','Reports'=>'reports','Administration'=>'settings'];
     foreach($groups as $group=>$links){
         if(!$links)continue;$open=false;foreach($links as $item){if($current===$item[0]||($item[0]==='asset-certificates'&&$current==='certificates'))$open=true;}
         echo '<details class="nav-group"'.($open?' open':'').'><summary><span class="nav-group-icon" aria-hidden="true">'.fleet_nav_icon_svg($groupKeys[$group]??'reports').'</span><span class="nav-group-title">'.htmlspecialchars($group,ENT_QUOTES,'UTF-8').'</span><span class="nav-group-chevron" aria-hidden="true"></span></summary><div class="nav-group-items">';
@@ -143,11 +142,36 @@ function fleet_cert_log(PDO $db, ?int $userId, string $action, string $entityTyp
 
 function fleet_cert_require_same_origin_post(): void
 {
+    $normalizeOrigin = static function (string $url): ?string {
+        $parts = parse_url(trim($url));
+        if (!is_array($parts) || !isset($parts['scheme'], $parts['host']) || isset($parts['user']) || isset($parts['pass']) || isset($parts['query']) || isset($parts['fragment'])) return null;
+        if (isset($parts['path']) && $parts['path'] !== '' && $parts['path'] !== '/') return null;
+        $scheme = strtolower((string)$parts['scheme']);
+        $host = strtolower(rtrim((string)$parts['host'], '.'));
+        if (!in_array($scheme, ['http', 'https'], true) || $host === '') return null;
+        $port = isset($parts['port']) ? (int)$parts['port'] : null;
+        if ($port !== null && ($port < 1 || $port > 65535)) return null;
+        if (($scheme === 'https' && $port === 443) || ($scheme === 'http' && $port === 80)) $port = null;
+        $authority = str_contains($host, ':') ? '['.$host.']' : $host;
+        return $scheme.'://'.$authority.($port === null ? '' : ':'.$port);
+    };
+
     $origin = (string)($_SERVER['HTTP_ORIGIN'] ?? '');
-    $host = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
-    $originHost = strtolower((string)parse_url($origin, PHP_URL_HOST));
-    $host = preg_replace('/:\\d+$/', '', $host);
-    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || $originHost === '' || $host === '' || !hash_equals($host,$originHost) || (string)($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') !== 'XMLHttpRequest') {
+    if ($origin === '') {
+        $referer = (string)($_SERVER['HTTP_REFERER'] ?? '');
+        $parts = parse_url($referer);
+        if (is_array($parts) && isset($parts['scheme'], $parts['host'])) {
+            $origin = strtolower((string)$parts['scheme']).'://'.(string)$parts['host'].(isset($parts['port']) ? ':'.(int)$parts['port'] : '');
+        }
+    }
+
+    $allowedOrigins = require dirname(__DIR__).'/deployment/vps-origin-fix/allowed-origins.php';
+    $requestOrigin = $normalizeOrigin($origin);
+    $allowed = [];
+    foreach (is_array($allowedOrigins) ? $allowedOrigins : [] as $allowedOrigin) {
+        if (is_string($allowedOrigin) && ($normalized = $normalizeOrigin($allowedOrigin)) !== null) $allowed[] = $normalized;
+    }
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || $requestOrigin === null || !in_array($requestOrigin, $allowed, true)) {
         json_response(['ok'=>false,'message'=>'Request was not accepted. Open the page from this FleetDesk site.'],405);
     }
 }

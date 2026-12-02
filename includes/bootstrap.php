@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1); require_once __DIR__.'/../config/config.php';
-function fleet_db(): PDO { static $p=null; if($p instanceof PDO)return $p; $p=new PDO('mysql:host='.DB_HOST.';dbname='.DB_NAME.';charset=utf8mb4',DB_USER,DB_PASS,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]); return $p; }
+function fleet_db(): PDO { static $p=null; if($p instanceof PDO)return $p; if(DB_DRIVER==='pgsql'){$dsn='pgsql:host='.DB_HOST.';port='.DB_PORT.';dbname='.DB_NAME.';sslmode='.DB_SSLMODE;}elseif(DB_DRIVER==='mysql'){$dsn='mysql:host='.DB_HOST.';port='.DB_PORT.';dbname='.DB_NAME.';charset=utf8mb4';}else{throw new RuntimeException('Unsupported database driver configured: '.DB_DRIVER);} $p=new PDO($dsn,DB_USER,DB_PASS,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]); return $p; }
 function json_response(array $d,int $s=200): never { http_response_code($s); header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store'); echo json_encode($d,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES); exit; }
-function table_exists(PDO $p,string $t): bool {$q=$p->prepare('SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name=?');$q->execute([$t]);return (int)$q->fetchColumn()>0;}
+function table_exists(PDO $p,string $t): bool {if(DB_DRIVER==='pgsql'){$q=$p->prepare("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='public' AND table_name=?");}else{$q=$p->prepare('SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name=?');}$q->execute([$t]);return (int)$q->fetchColumn()>0;}
 function count_sql(PDO $p,string $s): int {try{return (int)$p->query($s)->fetchColumn();}catch(Throwable $e){return 0;}}
 
 // Every browser-facing PHP page and API is private by default. Keep the login

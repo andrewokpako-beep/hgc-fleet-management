@@ -31,7 +31,7 @@ try {
     file_put_contents($logFile,$out.($err!==''?"\nSTDERR: ".$err:""),FILE_APPEND|LOCK_EX);
     if($code!==0)throw new RuntimeException('Raw staging failed with exit code '.$code.'.');
     $changed=preg_match('/\|\s+SUCCESS\s*$/m',$out)===1;
-    if(!$changed){fleetSyncLog('No source changes detected; no reconciliation or asset writes needed.');exit(0);}
+    if(!$changed)fleetSyncLog('Staging found no new rows; reconciling the latest successful snapshots anyway so previously staged changes are not skipped.');
 
     $latest=$db->query("SELECT s.source_code,MAX(r.id) AS run_id FROM spreadsheet_sources s JOIN spreadsheet_sync_runs r ON r.source_id=s.id WHERE r.run_status='SUCCESS' GROUP BY s.id,s.source_code ORDER BY s.source_code")->fetchAll();
     $runIds=array_map(static fn($r)=>(int)$r['run_id'],$latest);

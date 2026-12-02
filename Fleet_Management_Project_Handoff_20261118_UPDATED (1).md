@@ -1,7 +1,7 @@
 # Fleet Management Project — Handoff
-**Updated:** 18 November 2026  
+**Updated:** 23 November 2026
 **Project:** `C:\xampp\htdocs\fleet-management`  
-**Current stage:** Source review complete enough to begin import staging design; production import not yet run.
+**Current stage:** New live fleet Sheets mapped and reconciled into FleetDesk; outbound Sheet sync remains disabled. See `docs/LIVE_FLEET_SHEET_MAPPING_2026-11-23.md` for current mappings and import details.
 
 ## Core rules
 - Google Sheets are read-only. Never write to source sheets.
@@ -26,12 +26,12 @@
 - Both spreadsheet connection tests previously succeeded.
 
 ## Source spreadsheets
-1. Consolidated Trucks — ID `1kwKwJBsX1FMfMW5C8HKiyOMsnxvsja8PuaEDdcqubPM`
+1. Consolidated Trucks — ID `1zB43VCc59TjxPVNdIIH3SFygjPNnVejH2oFB6WzKvcU` (current)
    - `Ngwerere_Tankers_status`, `Ngwerere_Flatbeds_Status`
    - `21Miles_Tankers_Unregistered`, `21Miles_Flatbed_Unregistered`
    - `Nakonde_Tankers_unregistered`, `Nakonde_Flatbed_unregistered`
    - `DASHBOARD`
-2. Ngwerere / 21 Miles Trucks — ID `1uc36Fwf-Svg3rK6F5vdIKghn2Kx7XcVpRnNTqt4iRTg`
+2. Ngwerere / 21 Miles Trucks — current title `Ngwerere_21Miles_Trucks`, ID `1bkJ2BxFxl7e0xm4KPv8vgA14N5kY1NWae58Sm085Tg8`.
    - `Ngwerere`, `Unregistered_Ngwerere`, `Registered_21Miles`
    - `Unregistered_21Miles`, `Unregistered_21Miles_NoTrailer`
    - `Dashboard`, `Breakdown`
@@ -800,3 +800,16 @@ Validation: `php -l` passed for all PHP files in the supplied project archive pl
 - These columns stay on one line with intact action buttons. Descriptive report columns continue to wrap long content.
 - Bumped the shared stylesheet and report script versions on both the main app and standalone certificate page.
 - Verification: JavaScript syntax check and PHP lint passed for both page entry points.
+
+
+## 2026-11-23 — Reconcile fleet register to the new live Sheets
+
+- Confirmed the new workbook titles and IDs: `Consolidated Trucks` (`1zB43VCc59TjxPVNdIIH3SFygjPNnVejH2oFB6WzKvcU`) and `Ngwerere_21Miles_Trucks` (`1bkJ2BxFxl7e0xm4KPv8vgA14N5kY1NWae58Sm085Tg8`). Updated the app config and source registry to use them. Source access remains read-only and outbound Sheet sync remains off.
+- Reconciled 709 complete source asset identifiers: 608 matched existing records in place and 101 were added. Five assets absent from both rosters were archived instead of deleted so their linked operation requests and change history remain intact; two of those were already archived. The active register now contains 709 assets: 328 Horses, 306 Tankers, and 75 Flatbeds.
+- Preserved all 1,321 certificate records (1,319 approved, 1 declined, 1 superseded), plus existing attachments, trips, driver assignments, repair work orders, and inspections. No certificate or Google Sheet data was changed.
+- The import used the Ngwerere and 21 Miles source yards and unambiguous Active/Inactive status. The Nakonde tabs contain `TruckPark Name=Kenmugala`, which has no matching yard-catalog row; 94 complete assets were corrected to unassigned, with the park name retained in provenance. Shortened PowerTools/MARSTAN identifiers remain excluded. It skipped 96 abbreviated or malformed identifier observations, preserved existing FleetDesk types for 11 identifiers labeled as both tanker and flatbed in the 21 Miles sheet, and left one duplicate Active/Inactive status conflict unchanged. Horse + Trailer links and driver assignments were not imported; pair approvals remain in the separate workflow and the Sheets do not contain driver assignments.
+- Staged the new live Sheets read-only: 15 tabs, 804 raw rows (runs 15 and 16). This stores snapshots for reconciliation without writing to a Sheet or changing production asset rows.
+- Added `google/import-live-fleet-roster.php` (dry run by default) and `docs/LIVE_FLEET_SHEET_MAPPING_2026-11-23.md` with the source-to-database map, exceptions, import counts, and safety behavior.
+- Backup: `C:\xampp\secure\fleet\backups\fleet_management_before_live_roster_20261123_212418.sql`.
+- Additional backup before the TruckPark correction: `C:\xampp\secure\fleet\backups\fleet_management_before_truckpark_correction_20261123_213413.sql`; correction report: `reports/reconciliation/nakonde_truckpark_location_correction_20261123_213421.json`.
+- Verification: PHP lint passed; dry run after import resolved all 709 full identifiers as existing, found 0 new assets and 0 unsafe classification cases, and confirmed outbound sync remained disabled. Post-import checks confirmed 709 active / 5 archived assets and unchanged certificate and operational record counts.
