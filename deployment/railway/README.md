@@ -13,6 +13,7 @@ After applying the PostgreSQL schema and migrating data, set these in the Railwa
 - `DB_USER` = the database username shown by Supabase (pooler usernames can include the project reference)
 - `DB_PASS` = database password
 - `DB_SSLMODE=require`
+- `RAILPACK_PHP_EXTENSIONS=pdo_pgsql` (installs the PHP PostgreSQL PDO driver required by this app)
 
 Supabase dashboard → **Connect** → choose Direct or Session Pooler, then copy the connection details. Railway services are long-running; use the Supabase option that matches your network and IPv4 availability. Supabase direct connections may require IPv6 support or its IPv4 add-on. Keep TLS enabled.
 

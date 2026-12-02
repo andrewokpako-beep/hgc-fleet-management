@@ -11,7 +11,7 @@
 
 1. Create a new Supabase project and use its PostgreSQL connection details. Keep database credentials in server-side secrets only.
 2. Apply `migrations/postgres/001_initial_schema.sql` to the empty Supabase database using Supabase SQL Editor or `psql`.
-3. Install/enable PHP `pdo_mysql` and `pdo_pgsql` extensions on the app host. For Railway, set server-side variables `DB_DRIVER=pgsql`, `DB_HOST`, `DB_PORT=5432`, `DB_NAME=postgres`, `DB_USER`, `DB_PASS`, and `DB_SSLMODE=require` after migration is complete. Never commit these values to GitHub.
+3. Ensure the app host has PHP `pdo_pgsql` installed (and `pdo_mysql` if you want to keep MySQL selectable). For Railway Railpack, set `RAILPACK_PHP_EXTENSIONS=pdo_pgsql`. After migration, set server-side variables `DB_DRIVER=pgsql`, `DB_HOST`, `DB_PORT=5432`, `DB_NAME=postgres`, `DB_USER`, `DB_PASS`, and `DB_SSLMODE=require`. Never commit database credentials to GitHub.
 4. Run the data-copy tool from a trusted CLI environment with MySQL source and Supabase target credentials set as environment variables. It refuses to write to a target containing any rows.
 5. Start with its dry-run mode (the default). Review every table count and resolve any type/data errors. Back up both databases.
 6. Re-run with `--apply` only after confirming the destination is the intended empty project.
