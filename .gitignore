@@ -7,6 +7,12 @@
 !.env.example
 /config/connection-setup.key
 
+# Never commit local production/development credentials or uploaded documents.
+/secure/**
+!/secure/.htaccess
+!/secure/index.php
+!/secure/README.md
+
 # PHP
 *.log
 *.cache

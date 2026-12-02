@@ -2,10 +2,17 @@
 
 define('APP_NAME', 'Fleet Management System');
 
-// Keep secrets outside the public directory. Preserve the existing XAMPP
-// location when present; otherwise use a private sibling of the document root.
+// Prefer an explicitly configured private directory. Local XAMPP installs can
+// use the project secure/ folder (ignored by Git); retain legacy and private
+// sibling fallbacks for existing installations and hosted deployments.
 $fleetLegacySecureDir = 'C:/xampp/secure/fleet';
-$fleetSecureDir = getenv('FLEET_SECURE_DIR') ?: (is_dir($fleetLegacySecureDir) ? $fleetLegacySecureDir : dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'fleet-management-private');
+$fleetProjectSecureDir = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'secure';
+$fleetPrivateSiblingDir = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'fleet-management-private';
+$fleetOnRailway = getenv('RAILWAY_ENVIRONMENT') !== false || getenv('RAILWAY_PROJECT_ID') !== false;
+$fleetDefaultSecureDir = !$fleetOnRailway && is_dir($fleetProjectSecureDir)
+    ? $fleetProjectSecureDir
+    : (is_dir($fleetLegacySecureDir) ? $fleetLegacySecureDir : $fleetPrivateSiblingDir);
+$fleetSecureDir = getenv('FLEET_SECURE_DIR') ?: $fleetDefaultSecureDir;
 define('GOOGLE_CREDENTIALS_FILE', getenv('FLEET_GOOGLE_CREDENTIALS_FILE') ?: rtrim($fleetSecureDir, '/\\') . DIRECTORY_SEPARATOR . 'google-service-account.json');
 
 // Connection setup writes credentials beside the secure Google credential
