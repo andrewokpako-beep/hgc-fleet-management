@@ -44,7 +44,8 @@ def convert_column(table: str, line: str) -> tuple[str, bool]:
         elif lower.startswith("smallint"):
             sql_type = "SMALLINT"
         elif lower.startswith("tinyint(1)"):
-            sql_type = "BOOLEAN"
+            # Keep legacy PHP's numeric 0/1 comparisons and bindings portable.
+            sql_type = "SMALLINT"
         elif lower.startswith(("tinyint", "mediumint", "int")):
             sql_type = "INTEGER"
         elif lower.startswith("decimal"):
@@ -77,9 +78,6 @@ def convert_column(table: str, line: str) -> tuple[str, bool]:
     tail = re.sub(r"\s+COLLATE\s+\w+", "", tail, flags=re.I)
     tail = re.sub(r"\s+CHECK\s*\(.*\)\s*$", "", tail, flags=re.I)
     tail = re.sub(r"\bcurrent_timestamp\(\)", "CURRENT_TIMESTAMP", tail, flags=re.I)
-    if sql_type == "BOOLEAN":
-        tail = re.sub(r"\bDEFAULT\s+1\b", "DEFAULT TRUE", tail, flags=re.I)
-        tail = re.sub(r"\bDEFAULT\s+0\b", "DEFAULT FALSE", tail, flags=re.I)
     tail = re.sub(r"\s+", " ", tail).strip()
     definition_out = f"{quote_identifier(name)} {sql_type}"
     if identity:
@@ -123,9 +121,13 @@ def generate(source: Path) -> str:
                 cols = ", ".join(quote_identifier(c) for c in re.findall(r"`([^`]+)`", line))
                 constraints.append(f"PRIMARY KEY ({cols})")
             elif line.upper().startswith("CONSTRAINT"):
-                fk = re.sub(r"`([^`]+)`", lambda m: quote_identifier(m.group(1)), line)
-                fk = re.sub(r"\s+CONSTRAINT\s+", " CONSTRAINT ", fk, flags=re.I)
-                foreign_keys.append((table, fk, re.search(r'CONSTRAINT\s+"([^"]+)"', fk, re.I).group(1)))
+                constraint = re.sub(r"`([^`]+)`", lambda m: quote_identifier(m.group(1)), line)
+                constraint = re.sub(r"\s+CONSTRAINT\s+", " CONSTRAINT ", constraint, flags=re.I)
+                if re.search(r"\bFOREIGN\s+KEY\b", constraint, re.I):
+                    foreign_keys.append((table, constraint, re.search(r'CONSTRAINT\s+"([^"]+)"', constraint, re.I).group(1)))
+                else:
+                    # PostgreSQL CHECK constraints cannot be deferred.
+                    constraints.append(constraint)
             elif line.upper().startswith(("KEY ", "UNIQUE KEY ")):
                 idx = parse_index(table, line)
                 if idx:

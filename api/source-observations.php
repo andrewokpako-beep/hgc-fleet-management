@@ -3,7 +3,7 @@ require_once __DIR__.'/../includes/bootstrap.php';
 try {
  $db=fleet_db(); $q=trim((string)($_GET['q']??'')); $loc=trim((string)($_GET['location']??'')); $page=max(1,(int)($_GET['page']??1)); $limit=30;$export=(string)($_GET['export']??'')==='1';
  $where=[];$params=[];
- if($q!==''){$where[]='(s.source_code LIKE ? OR sh.sheet_name LIKE ? OR CAST(v.raw_data AS CHAR) LIKE ?)';$like='%'.$q.'%';array_push($params,$like,$like,$like);}
+ if($q!==''){$rawDataText=DB_DRIVER==='pgsql'?'CAST(v.raw_data AS TEXT)':'CAST(v.raw_data AS CHAR)';$where[]='(s.source_code LIKE ? OR sh.sheet_name LIKE ? OR '.$rawDataText.' LIKE ?)';$like='%'.$q.'%';array_push($params,$like,$like,$like);}
  if($loc!==''){
   $map=['Ngwerere'=>['Ngwerere','Unregistered_Ngwerere'],'21 Miles'=>['21Miles','21_Miles','Registered_21Miles','Unregistered_21Miles'],'Nakonde'=>['Nakonde'],'Other'=>[]];
   if(isset($map[$loc]) && $loc!=='Other'){ $parts=[];foreach($map[$loc] as $needle){$parts[]='sh.sheet_name LIKE ?';$params[]='%'.$needle.'%';}$where[]='('.implode(' OR ',$parts).')';}

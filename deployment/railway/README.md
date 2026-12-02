@@ -2,9 +2,9 @@
 
 ## Connect this app to Supabase
 
-A successful `SELECT 1` from the connection wizard confirms the host, username, password, TLS, and network path work. It does **not** prove every FleetDesk query is PostgreSQL-compatible. Keep MySQL active until the PostgreSQL compatibility marker and full conversion are completed.
+FleetDesk now includes a PostgreSQL runtime compatibility adapter and a PostgreSQL baseline schema. A successful connection check confirms the host, username, password, TLS, network path, and installed FleetDesk schema are reachable. It does not migrate data; migrate and compare records before directing a production deployment to Supabase.
 
-When the app is ready to use PostgreSQL, set these in the Railway service's **Variables** tab (never in GitHub):
+After applying the PostgreSQL schema and migrating data, set these in the Railway service's **Variables** tab (never in GitHub):
 
 - `DB_DRIVER=pgsql`
 - `DB_HOST` = Supabase database hostname or pooler hostname

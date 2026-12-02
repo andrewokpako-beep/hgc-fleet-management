@@ -1,0 +1,1 @@
+PostgreSQL runtime SQL compatibility conversion is included in FleetPDO. Install 001_initial_schema.sql before activating a PostgreSQL connection. Live database and migrated-data validation remain deployment steps.

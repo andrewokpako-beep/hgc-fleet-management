@@ -34,9 +34,11 @@ C:\xampp\php\php.exe database\tools\migrate-mysql-to-postgres.php --apply
 
 Use Supabase's recommended connection mode for the app host. A long-running Railway PHP service generally uses the direct or session-pooler connection; transaction poolers are intended for short-lived/serverless patterns and have prepared-statement limitations. Always require TLS/SSL.
 
-## Important compatibility gate
+## Runtime compatibility and activation
 
-The schema and connection wizard do not by themselves complete the application migration. Many runtime files still contain MySQL-specific SQL (upserts, date functions, advisory locks, and schema inspection). Before compatibility is complete, a tested PostgreSQL connection is stored as `PG_TARGET_*` and does not replace the active database. The wizard activates PostgreSQL only after the deployment includes `database/migrations/postgres/RUNTIME_COMPATIBLE`; add that marker only after all runtime SQL and deployment migrations are converted and reviewed.
+The active PHP application now uses `includes/database-compat.php` through `FleetPDO` to translate the remaining legacy MySQL query forms in PostgreSQL mode. Driver-specific queries such as the setup connection check, source observation JSON search, and audit history are handled explicitly. MySQL remains supported.
+
+Install `migrations/postgres/001_initial_schema.sql` before selecting PostgreSQL. A successful connection test checks connectivity and that FleetDesk schema exists; it does not copy MySQL data. Use the CLI migration tool above for the one-time data copy, then compare row counts and important reports before moving Railway production traffic. The current runtime conversion has not been exercised against your live Supabase database yet; that requires the database password and deployed environment credentials.
 
 ## Migration safety
 
